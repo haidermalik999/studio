@@ -80,12 +80,12 @@
 /* Liquid Grid & Performance Optimizations */
 .excel-grid {
   display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(60px, 1fr));
+  grid-template-columns: repeat(var(--cols), minmax(45px, 1fr));
   will-change: transform;
 }
 
 .excel-cell {
-  @apply border border-foreground/10 p-2 min-h-[40px] flex items-center bg-transparent outline-none transition-colors text-[10px] md:text-xs;
+  @apply border border-foreground/10 p-1.5 min-h-[36px] flex items-center bg-transparent outline-none transition-colors text-[9px] md:text-xs;
 }
 
 .excel-cell:focus-within {
@@ -93,18 +93,18 @@
 }
 
 .liquid-title {
-  @apply text-5xl sm:text-7xl md:text-9xl font-black uppercase tracking-tighter;
+  @apply text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter;
 }
 
-/* Snappy Animations for Perceived Speed */
+/* Snappy Animations */
 .animate-in {
-  animation-duration: 150ms !important;
+  animation-duration: 100ms !important;
 }
 
 /* Scrollbar styling */
 ::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+  width: 2px;
+  height: 2px;
 }
 ::-webkit-scrollbar-track {
   @apply bg-transparent;
@@ -119,6 +119,6 @@
 /* Mobile Responsive Utility */
 @media (max-width: 768px) {
   .excel-grid {
-    grid-template-columns: repeat(var(--cols), minmax(50px, 1fr));
+    grid-template-columns: repeat(var(--cols), minmax(40px, 1fr));
   }
 }

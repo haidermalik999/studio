@@ -23,13 +23,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <SidebarProvider>
       <div className="flex h-screen w-full bg-background overflow-hidden font-body">
         <Sidebar className="border-r-2 transition-none">
-          <SidebarHeader className="p-8 border-b-2">
+          <SidebarHeader className="p-4 md:p-8 border-b-2">
             <div className="flex flex-col gap-1">
-              <h2 className="font-black text-3xl leading-none tracking-tighter">MEDIROSTER</h2>
-              <p className="text-[10px] uppercase tracking-[0.4em] font-black opacity-30">SILLANWALI / THQ</p>
+              <h2 className="font-black text-2xl md:text-3xl leading-none tracking-tighter">MEDIROSTER</h2>
+              <p className="text-[8px] md:text-[10px] uppercase tracking-[0.4em] font-black opacity-30">SILLANWALI / THQ</p>
             </div>
           </SidebarHeader>
-          <SidebarContent className="px-4 py-8">
+          <SidebarContent className="px-2 md:px-4 py-4 md:py-8">
             <SidebarGroup>
               <SidebarMenu>
                 {menuItems.map((item) => (
@@ -37,11 +37,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     <SidebarMenuButton 
                       asChild 
                       isActive={pathname === item.href}
-                      className={`transition-all duration-100 py-8 px-6 hover:bg-foreground hover:text-background border-b border-foreground/5 last:border-0 ${pathname === item.href ? 'bg-foreground text-background font-black shadow-lg' : 'text-foreground'}`}
+                      className={`transition-all duration-75 py-6 md:py-8 px-4 md:px-6 hover:bg-foreground hover:text-background border-b border-foreground/5 last:border-0 ${pathname === item.href ? 'bg-foreground text-background font-black shadow-md md:shadow-lg' : 'text-foreground'}`}
                     >
-                      <Link href={item.href} className="flex items-center gap-6">
-                        <item.icon className="h-5 w-5" />
-                        <span className="text-[10px] uppercase font-black tracking-[0.2em]">{item.label}</span>
+                      <Link href={item.href} className="flex items-center gap-4 md:gap-6">
+                        <item.icon className="h-4 w-4 md:h-5 md:w-5" />
+                        <span className="text-[9px] md:text-[10px] uppercase font-black tracking-[0.2em]">{item.label}</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -49,31 +49,34 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </SidebarMenu>
             </SidebarGroup>
           </SidebarContent>
-          <div className="mt-auto p-8 border-t-2 bg-secondary/10">
+          <div className="mt-auto p-4 md:p-8 border-t-2 bg-secondary/10">
             <div className="flex items-center justify-between">
               <div className="flex flex-col">
-                <p className="text-xs font-black uppercase">Administrator</p>
-                <p className="text-[10px] opacity-40 lowercase tracking-widest font-bold">session: active</p>
+                <p className="text-[10px] md:text-xs font-black uppercase">Admin</p>
+                <p className="text-[8px] md:text-[10px] opacity-40 lowercase tracking-widest font-bold">session: root</p>
               </div>
-              <button className="hover:opacity-50 transition-transform active:scale-90">
-                <LogOut className="h-5 w-5" />
+              <button className="hover:opacity-50 transition-transform active:scale-90 p-1">
+                <LogOut className="h-4 w-4 md:h-5 md:w-5" />
               </button>
             </div>
           </div>
         </Sidebar>
         <SidebarInset className="flex flex-col bg-background">
-          <header className="h-20 border-b-2 flex items-center px-6 md:px-12 sticky top-0 z-30 bg-background/95 backdrop-blur-sm">
-            <SidebarTrigger className="md:hidden p-2 hover:bg-secondary border-2 mr-4">
-              <Menu className="h-6 w-6" />
+          <header className="h-14 md:h-20 border-b-2 flex items-center px-4 md:px-12 sticky top-0 z-30 bg-background/95 backdrop-blur-sm">
+            <SidebarTrigger className="p-2 hover:bg-secondary border-2 mr-4 md:hidden">
+              <Menu className="h-5 w-5" />
             </SidebarTrigger>
             <div className="ml-auto flex items-center gap-4">
-              <div className="hidden sm:block text-[10px] font-black uppercase tracking-[0.3em] border-2 px-4 py-2 bg-foreground text-background">
+              <div className="hidden sm:block text-[8px] md:text-[10px] font-black uppercase tracking-[0.3em] border-2 px-3 py-1.5 md:px-4 md:py-2 bg-foreground text-background">
                 SYSTEM ACCESS: ROOT
+              </div>
+              <div className="sm:hidden text-[8px] font-black uppercase tracking-[0.2em] border-2 px-2 py-1 bg-foreground text-background">
+                ROOT
               </div>
             </div>
           </header>
           <main className="flex-1 overflow-y-auto">
-            <div className="max-w-[1400px] mx-auto p-6 md:p-12 lg:p-20 animate-in fade-in slide-in-from-bottom-4 duration-200">
+            <div className="max-w-[1400px] mx-auto p-4 md:p-12 lg:p-20 animate-in fade-in slide-in-from-bottom-2 duration-100">
               {children}
             </div>
           </main>
