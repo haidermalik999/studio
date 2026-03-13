@@ -12,13 +12,13 @@
     --popover-foreground: 0 0% 0%;
     --primary: 0 0% 0%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 96%;
+    --secondary: 0 0% 98%;
     --secondary-foreground: 0 0% 0%;
-    --muted: 0 0% 92%;
-    --muted-foreground: 0 0% 40%;
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 45%;
     --accent: 0 0% 90%;
     --accent-foreground: 0 0% 0%;
-    --destructive: 0 0% 0%;
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
     --border: 0 0% 0%;
     --input: 0 0% 0%;
@@ -46,8 +46,8 @@
     --muted-foreground: 0 0% 60%;
     --accent: 0 0% 20%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 0% 100%;
-    --destructive-foreground: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
     --border: 0 0% 100%;
     --input: 0 0% 100%;
     --ring: 0 0% 100%;
@@ -59,22 +59,27 @@
     @apply border-foreground/10;
   }
   body {
-    @apply bg-background text-foreground font-body selection:bg-foreground selection:text-background;
+    @apply bg-background text-foreground font-body selection:bg-foreground selection:text-background overflow-x-hidden;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-bold tracking-tighter uppercase;
+    @apply font-black tracking-tighter uppercase leading-[0.9] transition-all;
   }
 }
 
 .excel-grid {
   display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(120px, 1fr));
+  grid-template-columns: repeat(var(--cols), minmax(80px, 1fr));
 }
 
 .excel-cell {
-  @apply border border-foreground/5 p-2 min-h-[40px] flex items-center bg-transparent outline-none focus:bg-foreground focus:text-background transition-colors;
+  @apply border border-foreground/5 p-2 min-h-[40px] flex items-center bg-transparent outline-none focus:bg-foreground focus:text-background transition-colors text-xs md:text-sm;
 }
 
-.liquid-container {
-  @apply w-full max-w-none px-0;
+.liquid-title {
+  @apply text-5xl sm:text-7xl md:text-9xl font-black uppercase tracking-tighter;
+}
+
+/* Speed optimizations */
+.animate-in {
+  animation-duration: 400ms !important;
 }
