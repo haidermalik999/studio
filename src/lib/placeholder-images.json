@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hospital-hero",
+      "description": "Professional hospital environment with medical staff",
+      "imageUrl": "https://picsum.photos/seed/hospital1/1200/600",
+      "imageHint": "hospital medical"
+    },
+    {
+      "id": "medical-staff",
+      "description": "A group of diverse medical professionals",
+      "imageUrl": "https://picsum.photos/seed/staff/600/400",
+      "imageHint": "doctors nurses"
+    },
+    {
+      "id": "administration",
+      "description": "Hospital administration and office work",
+      "imageUrl": "https://picsum.photos/seed/admin/600/400",
+      "imageHint": "office hospital"
+    }
+  ]
 }
