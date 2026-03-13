@@ -60,9 +60,11 @@
   }
   body {
     @apply bg-background text-foreground font-body selection:bg-foreground selection:text-background overflow-x-hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-black tracking-tighter uppercase leading-[0.85] transition-all;
+    @apply font-black tracking-tighter uppercase leading-[0.85];
   }
 }
 
@@ -79,8 +81,9 @@
   @apply text-5xl sm:text-7xl md:text-9xl font-black uppercase tracking-tighter;
 }
 
+/* Snappy Animations */
 .animate-in {
-  animation-duration: 300ms !important;
+  animation-duration: 200ms !important;
 }
 
 /* Scrollbar styling */

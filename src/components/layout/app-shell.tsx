@@ -23,7 +23,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <SidebarProvider>
       <div className="flex h-screen w-full bg-background overflow-hidden font-body">
-        <Sidebar className="border-r-2">
+        <Sidebar className="border-r-2 transition-none">
           <SidebarHeader className="p-8 border-b-2">
             <div className="flex flex-col gap-1">
               <h2 className="font-black text-3xl leading-none tracking-tighter">MEDIROSTER</h2>
@@ -38,7 +38,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     <SidebarMenuButton 
                       asChild 
                       isActive={pathname === item.href}
-                      className={`transition-all duration-200 py-8 px-6 hover:bg-foreground hover:text-background border-b border-foreground/5 last:border-0 ${pathname === item.href ? 'bg-foreground text-background font-black scale-[1.02] shadow-lg' : 'text-foreground'}`}
+                      className={`transition-colors duration-150 py-8 px-6 hover:bg-foreground hover:text-background border-b border-foreground/5 last:border-0 ${pathname === item.href ? 'bg-foreground text-background font-black shadow-md' : 'text-foreground'}`}
                     >
                       <Link href={item.href} className="flex items-center gap-6">
                         <item.icon className="h-5 w-5" />
@@ -56,14 +56,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <p className="text-xs font-black uppercase">Administrator</p>
                 <p className="text-[10px] opacity-40 lowercase tracking-widest font-bold">session: active</p>
               </div>
-              <button className="hover:opacity-50 transition-all hover:rotate-12">
+              <button className="hover:opacity-50 transition-transform active:scale-95">
                 <LogOut className="h-5 w-5" />
               </button>
             </div>
           </div>
         </Sidebar>
-        <SidebarInset className="flex flex-col bg-background relative">
-          <header className="h-20 border-b-2 flex items-center px-6 md:px-12 sticky top-0 z-30 bg-background/90 backdrop-blur-xl">
+        <SidebarInset className="flex flex-col bg-background">
+          <header className="h-20 border-b-2 flex items-center px-6 md:px-12 sticky top-0 z-30 bg-background">
             <SidebarTrigger className="md:hidden p-2 hover:bg-secondary">
               <Menu className="h-6 w-6" />
             </SidebarTrigger>
@@ -74,7 +74,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </header>
           <main className="flex-1 overflow-y-auto p-6 md:p-12 lg:p-20">
-            <div className="max-w-[1400px] mx-auto">
+            <div className="max-w-[1400px] mx-auto animate-in fade-in slide-in-from-bottom-2 duration-200">
               {children}
             </div>
           </main>

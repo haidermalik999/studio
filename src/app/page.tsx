@@ -25,7 +25,7 @@ export default function Home() {
 
   return (
     <AppShell>
-      <div className="space-y-8 md:space-y-16 animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <div className="space-y-8 md:space-y-16">
         <header className="border-b pb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <h1 className="liquid-title">Dashboard</h1>
