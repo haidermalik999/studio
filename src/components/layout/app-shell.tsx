@@ -52,8 +52,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="mt-auto p-4 md:p-8 border-t-2 bg-secondary/10">
             <div className="flex items-center justify-between">
               <div className="flex flex-col">
-                <p className="text-[10px] md:text-xs font-black uppercase">Admin</p>
-                <p className="text-[8px] md:text-[10px] opacity-40 lowercase tracking-widest font-bold">session: root</p>
+                <p className="text-[10px] md:text-xs font-black uppercase">Administrator</p>
+                <p className="text-[8px] md:text-[10px] opacity-40 lowercase tracking-widest font-bold">session: super_admin</p>
               </div>
               <button className="hover:opacity-50 transition-transform active:scale-90 p-1">
                 <LogOut className="h-4 w-4 md:h-5 md:w-5" />
@@ -68,10 +68,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </SidebarTrigger>
             <div className="ml-auto flex items-center gap-4">
               <div className="hidden sm:block text-[8px] md:text-[10px] font-black uppercase tracking-[0.3em] border-2 px-3 py-1.5 md:px-4 md:py-2 bg-foreground text-background">
-                SYSTEM ACCESS: ROOT
+                ACCESS LEVEL: SUPER ADMIN
               </div>
               <div className="sm:hidden text-[8px] font-black uppercase tracking-[0.2em] border-2 px-2 py-1 bg-foreground text-background">
-                ROOT
+                ADMIN
               </div>
             </div>
           </header>
