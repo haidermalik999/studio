@@ -1,0 +1,44 @@
+
+{
+  "entities": {
+    "Staff": {
+      "title": "Staff Member",
+      "description": "Details of a hospital staff member.",
+      "type": "object",
+      "properties": {
+        "employeeName": { "type": "string" },
+        "designation": { "type": "string" },
+        "category": { "type": "string" },
+        "phoneNo": { "type": "string" },
+        "cnic": { "type": "string" }
+      },
+      "required": ["employeeName", "designation", "category"]
+    },
+    "Vacancy": {
+      "title": "Vacancy",
+      "description": "Sanctioned vs filled post details.",
+      "type": "object",
+      "properties": {
+        "designation": { "type": "string" },
+        "bps": { "type": "string" },
+        "sanctioned": { "type": "number" },
+        "filled": { "type": "number" },
+        "vacant": { "type": "number" }
+      },
+      "required": ["designation", "bps", "sanctioned", "filled"]
+    }
+  },
+  "auth": {
+    "providers": ["password"]
+  },
+  "firestore": {
+    "/staff/{staffId}": {
+      "schema": "#/backend/entities/Staff",
+      "description": "Staff directory records"
+    },
+    "/vacancies/{vacancyId}": {
+      "schema": "#/backend/entities/Vacancy",
+      "description": "Hospital vacancy tracking"
+    }
+  }
+}

@@ -5,9 +5,11 @@ import { useState } from "react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { RefreshCw, Download, Plus, Edit, Trash2 } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { RefreshCw, Plus, Edit, Trash2, Save } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const INITIAL_VACANCIES = [
@@ -21,96 +23,138 @@ const INITIAL_VACANCIES = [
 export default function VacancyPage() {
   const [vacancies, setVacancies] = useState(INITIAL_VACANCIES);
   const [isSyncing, setIsSyncing] = useState(false);
+  const [editingVacancy, setEditingVacancy] = useState<any>(null);
   const { toast } = useToast();
 
-  const handleSync = () => {
-    setIsSyncing(true);
-    setTimeout(() => {
-      setIsSyncing(false);
-      toast({ title: "Sync Successful", description: "Vacancy data updated from Google Sheets." });
-    }, 1200);
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    const formData = new FormData(e.target as HTMLFormElement);
+    const s = parseInt(formData.get('sanctioned') as string);
+    const f = parseInt(formData.get('filled') as string);
+    
+    const updated = {
+      id: editingVacancy?.id || Math.random().toString(36).substr(2, 6),
+      designation: formData.get('designation') as string,
+      bps: formData.get('bps') as string,
+      sanctioned: s,
+      filled: f,
+      vacant: Math.max(0, s - f),
+    };
+
+    if (editingVacancy) {
+      setVacancies(vacancies.map(v => v.id === editingVacancy.id ? updated : v));
+      toast({ title: "POST UPDATED" });
+    } else {
+      setVacancies([...vacancies, updated]);
+      toast({ title: "POST ADDED" });
+    }
+    setEditingVacancy(null);
+  };
+
+  const deleteVacancy = (id: string) => {
+    setVacancies(vacancies.filter(v => v.id !== id));
+    toast({ title: "POST REMOVED", variant: "destructive" });
   };
 
   return (
     <AppShell>
       <div className="space-y-6">
-        <div className="flex items-center justify-between">
+        <header className="border-b pb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight text-foreground font-headline">Vacancy Positions</h1>
-            <p className="text-muted-foreground mt-1">Track and manage sanctioned vs filled hospital posts.</p>
+            <h1 className="text-5xl md:text-8xl font-black leading-none">Vacancies</h1>
+            <p className="text-muted-foreground mt-4 text-base md:text-xl lowercase italic">Sanctioned Posts / Actual Strength</p>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" onClick={handleSync} disabled={isSyncing} className="rounded-xl border-2">
+            <Button variant="outline" onClick={() => { setIsSyncing(true); setTimeout(() => setIsSyncing(false), 1000); }} disabled={isSyncing} className="rounded-none border-2 font-black uppercase text-[10px] h-10">
               <RefreshCw className={`h-4 w-4 mr-2 ${isSyncing ? 'animate-spin' : ''}`} />
               Auto-Sync
             </Button>
-            <Button className="rounded-xl font-bold shadow-lg">
-              <Plus className="h-4 w-4 mr-2" />
-              Add Position
-            </Button>
+            
+            <Dialog open={!!editingVacancy || editingVacancy === null} onOpenChange={(open) => !open && setEditingVacancy(null)}>
+              <DialogTrigger asChild>
+                <Button onClick={() => setEditingVacancy(null)} className="rounded-none font-black uppercase text-[10px] h-10 px-6">
+                  <Plus className="h-4 w-4 mr-2" />
+                  Add Position
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="rounded-none border-4">
+                <DialogHeader>
+                  <DialogTitle className="text-2xl font-black uppercase">
+                    {editingVacancy ? "Edit Post" : "Add Post"}
+                  </DialogTitle>
+                </DialogHeader>
+                <form onSubmit={handleSave} className="space-y-4 pt-4">
+                  <div className="space-y-1">
+                    <Label className="text-[10px] font-black uppercase">Designation</Label>
+                    <Input name="designation" defaultValue={editingVacancy?.designation} required className="rounded-none border-2 font-bold" />
+                  </div>
+                  <div className="grid grid-cols-3 gap-4">
+                    <div className="space-y-1">
+                      <Label className="text-[10px] font-black uppercase">BPS</Label>
+                      <Input name="bps" defaultValue={editingVacancy?.bps} required className="rounded-none border-2 font-bold" />
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-[10px] font-black uppercase">Sanctioned</Label>
+                      <Input name="sanctioned" type="number" defaultValue={editingVacancy?.sanctioned} required className="rounded-none border-2 font-bold" />
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-[10px] font-black uppercase">Filled</Label>
+                      <Input name="filled" type="number" defaultValue={editingVacancy?.filled} required className="rounded-none border-2 font-bold" />
+                    </div>
+                  </div>
+                  <Button type="submit" className="w-full h-12 rounded-none font-black uppercase text-xs">
+                    <Save className="h-4 w-4 mr-2" /> Save Changes
+                  </Button>
+                </form>
+              </DialogContent>
+            </Dialog>
           </div>
+        </header>
+
+        <div className="grid gap-0 border-2 grid-cols-3 bg-foreground">
+          {[
+            { label: "Total Sanctioned", val: vacancies.reduce((acc, v) => acc + v.sanctioned, 0), color: "bg-background" },
+            { label: "Total Filled", val: vacancies.reduce((acc, v) => acc + v.filled, 0), color: "bg-secondary/20" },
+            { label: "Total Vacant", val: vacancies.reduce((acc, v) => acc + v.vacant, 0), color: "bg-background" }
+          ].map((stat, i) => (
+            <div key={i} className={`p-6 border-r last:border-0 ${stat.color}`}>
+              <p className="text-[8px] font-black uppercase opacity-40 mb-2">{stat.label}</p>
+              <p className="text-2xl md:text-5xl font-black">{stat.val}</p>
+            </div>
+          ))}
         </div>
 
-        <div className="grid gap-4 md:grid-cols-3">
-          <Card className="bg-primary/5 border-none shadow-sm rounded-2xl">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Total Sanctioned</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold text-primary">77</div>
-            </CardContent>
-          </Card>
-          <Card className="bg-emerald-50 border-none shadow-sm rounded-2xl">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Total Filled</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold text-emerald-700">58</div>
-            </CardContent>
-          </Card>
-          <Card className="bg-orange-50 border-none shadow-sm rounded-2xl">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Total Vacant</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold text-orange-700">19</div>
-            </CardContent>
-          </Card>
-        </div>
-
-        <div className="rounded-2xl border-none shadow-sm bg-white overflow-hidden">
+        <div className="border-2 bg-background">
           <Table>
-            <TableHeader className="bg-secondary/30">
-              <TableRow>
-                <TableHead className="w-[80px] font-bold">Sr. No</TableHead>
-                <TableHead className="font-bold">Designation</TableHead>
-                <TableHead className="font-bold text-center">BPS</TableHead>
-                <TableHead className="font-bold text-center">Sanctioned</TableHead>
-                <TableHead className="font-bold text-center">Filled</TableHead>
-                <TableHead className="font-bold text-center">Vacant</TableHead>
-                <TableHead className="text-right font-bold">Actions</TableHead>
+            <TableHeader className="bg-foreground text-background">
+              <TableRow className="hover:bg-foreground">
+                <TableHead className="font-black uppercase text-[10px] text-background">Designation</TableHead>
+                <TableHead className="font-black uppercase text-[10px] text-background text-center">BPS</TableHead>
+                <TableHead className="font-black uppercase text-[10px] text-background text-center">Sanc.</TableHead>
+                <TableHead className="font-black uppercase text-[10px] text-background text-center">Fill.</TableHead>
+                <TableHead className="font-black uppercase text-[10px] text-background text-center">Vacant</TableHead>
+                <TableHead className="font-black uppercase text-[10px] text-background text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {vacancies.map((v, i) => (
-                <TableRow key={v.id} className="hover:bg-secondary/10">
-                  <TableCell className="text-muted-foreground font-mono">{i + 1}</TableCell>
-                  <TableCell className="font-semibold text-primary">{v.designation}</TableCell>
-                  <TableCell className="text-center font-bold">{v.bps}</TableCell>
-                  <TableCell className="text-center">{v.sanctioned}</TableCell>
-                  <TableCell className="text-center text-emerald-600 font-bold">{v.filled}</TableCell>
+              {vacancies.map((v) => (
+                <TableRow key={v.id} className="hover:bg-secondary/20 group">
+                  <TableCell className="font-bold">{v.designation}</TableCell>
+                  <TableCell className="text-center font-black">{v.bps}</TableCell>
+                  <TableCell className="text-center font-medium">{v.sanctioned}</TableCell>
+                  <TableCell className="text-center font-bold text-foreground/60">{v.filled}</TableCell>
                   <TableCell className="text-center">
-                    <Badge variant={v.vacant > 0 ? "destructive" : "secondary"} className="rounded-lg px-3">
+                    <Badge variant={v.vacant > 0 ? "destructive" : "outline"} className="rounded-none font-black px-2">
                       {v.vacant}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-right">
-                    <div className="flex justify-end gap-2">
-                      <Button variant="ghost" size="icon" className="h-8 w-8 text-primary">
-                        <Edit className="h-4 w-4" />
+                    <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <Button onClick={() => setEditingVacancy(v)} variant="ghost" size="icon" className="h-8 w-8 hover:bg-foreground hover:text-background rounded-none">
+                        <Edit className="h-3.5 w-3.5" />
                       </Button>
-                      <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive">
-                        <Trash2 className="h-4 w-4" />
+                      <Button onClick={() => deleteVacancy(v.id)} variant="ghost" size="icon" className="h-8 w-8 hover:bg-destructive hover:text-destructive-foreground rounded-none">
+                        <Trash2 className="h-3.5 w-3.5" />
                       </Button>
                     </div>
                   </TableCell>

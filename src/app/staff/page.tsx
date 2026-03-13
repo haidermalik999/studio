@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -6,7 +7,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Plus, Search, RefreshCw, Download, FileUp, Edit, Trash2, Filter } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Plus, Search, RefreshCw, FileUp, Edit, Trash2, Filter, Save } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const INITIAL_STAFF = [
@@ -21,21 +24,33 @@ export default function StaffPage() {
   const [staffList, setStaffList] = useState(INITIAL_STAFF);
   const [searchTerm, setSearchTerm] = useState("");
   const [isSyncing, setIsSyncing] = useState(false);
+  const [editingStaff, setEditingStaff] = useState<any>(null);
   const { toast } = useToast();
 
-  const handleImport = () => {
-    toast({
-      title: "Staff Import",
-      description: "Awaiting CSV/XLSX file selection...",
-    });
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    const formData = new FormData(e.target as HTMLFormElement);
+    const updatedStaff = {
+      id: editingStaff?.id || Math.random().toString(36).substr(2, 6),
+      employeeName: formData.get('name') as string,
+      designation: formData.get('designation') as string,
+      category: formData.get('category') as string,
+      phoneNo: formData.get('phone') as string,
+    };
+
+    if (editingStaff) {
+      setStaffList(staffList.map(s => s.id === editingStaff.id ? updatedStaff : s));
+      toast({ title: "RECORD UPDATED", description: `${updatedStaff.employeeName} saved successfully.` });
+    } else {
+      setStaffList([...staffList, updatedStaff]);
+      toast({ title: "RECORD CREATED", description: `${updatedStaff.employeeName} added to directory.` });
+    }
+    setEditingStaff(null);
   };
 
-  const handleSync = () => {
-    setIsSyncing(true);
-    setTimeout(() => {
-      setIsSyncing(false);
-      toast({ title: "Sync Successful", description: "Database updated from Google Sheets." });
-    }, 1500);
+  const deleteStaff = (id: string) => {
+    setStaffList(staffList.filter(s => s.id !== id));
+    toast({ title: "RECORD DELETED", variant: "destructive" });
   };
 
   const filteredStaff = staffList.filter(s => 
@@ -52,15 +67,50 @@ export default function StaffPage() {
             <p className="text-muted-foreground mt-4 text-base md:text-xl lowercase italic">Personnel Records / Departmental Mapping</p>
           </div>
           <div className="flex flex-wrap gap-2 w-full md:w-auto">
-            <Button onClick={handleImport} variant="outline" size="sm" className="flex-1 md:flex-none rounded-none border-2 font-black uppercase text-[10px] h-10">
+            <Button variant="outline" size="sm" className="flex-1 md:flex-none rounded-none border-2 font-black uppercase text-[10px] h-10">
               <FileUp className="h-3 w-3 mr-2" /> Import
             </Button>
-            <Button variant="outline" size="sm" onClick={handleSync} className="flex-1 md:flex-none rounded-none border-2 font-black uppercase text-[10px] h-10">
+            <Button variant="outline" size="sm" onClick={() => { setIsSyncing(true); setTimeout(() => setIsSyncing(false), 1000); }} className="flex-1 md:flex-none rounded-none border-2 font-black uppercase text-[10px] h-10">
               <RefreshCw className={`h-3 w-3 mr-2 ${isSyncing ? 'animate-spin' : ''}`} /> Sync
             </Button>
-            <Button size="sm" className="flex-1 md:flex-none rounded-none font-black uppercase text-[10px] h-10 px-6">
-              <Plus className="h-4 w-4 mr-2" /> Add Record
-            </Button>
+            
+            <Dialog open={!!editingStaff || editingStaff === null} onOpenChange={(open) => !open && setEditingStaff(null)}>
+              <DialogTrigger asChild>
+                <Button size="sm" onClick={() => setEditingStaff(null)} className="flex-1 md:flex-none rounded-none font-black uppercase text-[10px] h-10 px-6">
+                  <Plus className="h-4 w-4 mr-2" /> Add Record
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="rounded-none border-4">
+                <DialogHeader>
+                  <DialogTitle className="text-2xl font-black uppercase tracking-tighter">
+                    {editingStaff ? "Edit Staff" : "Add Staff"}
+                  </DialogTitle>
+                </DialogHeader>
+                <form onSubmit={handleSave} className="space-y-4 pt-4">
+                  <div className="space-y-1">
+                    <Label className="text-[10px] font-black uppercase">Full Name</Label>
+                    <Input name="name" defaultValue={editingStaff?.employeeName} required className="rounded-none border-2 font-bold" />
+                  </div>
+                  <div className="space-y-1">
+                    <Label className="text-[10px] font-black uppercase">Designation</Label>
+                    <Input name="designation" defaultValue={editingStaff?.designation} required className="rounded-none border-2 font-bold" />
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1">
+                      <Label className="text-[10px] font-black uppercase">Category</Label>
+                      <Input name="category" defaultValue={editingStaff?.category} required className="rounded-none border-2 font-bold" />
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-[10px] font-black uppercase">Phone</Label>
+                      <Input name="phone" defaultValue={editingStaff?.phoneNo} required className="rounded-none border-2 font-bold" />
+                    </div>
+                  </div>
+                  <Button type="submit" className="w-full h-12 rounded-none font-black uppercase text-xs">
+                    <Save className="h-4 w-4 mr-2" /> Save Record
+                  </Button>
+                </form>
+              </DialogContent>
+            </Dialog>
           </div>
         </header>
 
@@ -82,7 +132,7 @@ export default function StaffPage() {
         <div className="border-2 overflow-x-auto bg-background">
           <Table>
             <TableHeader className="bg-foreground text-background">
-              <TableRow className="hover:bg-foreground">
+              <TableRow className="hover:bg-foreground border-b-2">
                 <TableHead className="font-black uppercase text-[10px] text-background">ID</TableHead>
                 <TableHead className="font-black uppercase text-[10px] text-background">Name</TableHead>
                 <TableHead className="font-black uppercase text-[10px] text-background">Designation</TableHead>
@@ -92,7 +142,7 @@ export default function StaffPage() {
             </TableHeader>
             <TableBody>
               {filteredStaff.map((staff) => (
-                <TableRow key={staff.id} className="hover:bg-secondary/20 transition-colors">
+                <TableRow key={staff.id} className="hover:bg-secondary/20 transition-colors group">
                   <TableCell className="font-black text-xs">{staff.id}</TableCell>
                   <TableCell className="font-bold">{staff.employeeName}</TableCell>
                   <TableCell className="text-xs opacity-60 uppercase">{staff.designation}</TableCell>
@@ -102,11 +152,11 @@ export default function StaffPage() {
                     </Badge>
                   </TableCell>
                   <TableCell className="text-right">
-                    <div className="flex justify-end gap-1">
-                      <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-foreground hover:text-background rounded-none">
+                    <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <Button onClick={() => setEditingStaff(staff)} variant="ghost" size="icon" className="h-8 w-8 hover:bg-foreground hover:text-background rounded-none">
                         <Edit className="h-3.5 w-3.5" />
                       </Button>
-                      <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-destructive hover:text-destructive-foreground rounded-none">
+                      <Button onClick={() => deleteStaff(staff.id)} variant="ghost" size="icon" className="h-8 w-8 hover:bg-destructive hover:text-destructive-foreground rounded-none">
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
                     </div>
