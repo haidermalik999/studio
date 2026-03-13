@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
@@ -28,6 +28,15 @@ export default function VacancyPage() {
   const [isSyncing, setIsSyncing] = useState(false);
   const [editingVacancy, setEditingVacancy] = useState<any>(null);
   const { toast } = useToast();
+
+  // Hydration safety for dynamic dates
+  const [currentYear, setCurrentYear] = useState<number | null>(null);
+  const [currentDate, setCurrentDate] = useState<string | null>(null);
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+    setCurrentDate(new Date().toLocaleDateString());
+  }, []);
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
@@ -155,8 +164,8 @@ export default function VacancyPage() {
 
         <div className="flex justify-between items-start pt-8 border-t-2 border-black/10 text-[10px] font-black uppercase tracking-widest opacity-40">
           <div className="space-y-1">
-            <p>Report ID: VCN-{{new Date().getFullYear()}}-01</p>
-            <p>Generated: {{new Date().toLocaleDateString()}}</p>
+            <p>Report ID: VCN-{currentYear || "..."}-01</p>
+            <p>Generated: {currentDate || "..."}</p>
           </div>
           <div className="text-right">
             <p>THQ HOSPITAL SILLANWALI</p>
