@@ -1,4 +1,3 @@
-
 "use client";
 
 import { SidebarProvider, Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarGroup, SidebarGroupLabel, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
@@ -6,50 +5,45 @@ import { LayoutDashboard, Users, CalendarDays, ClipboardList, Settings, UserCirc
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   const menuItems = [
     { icon: LayoutDashboard, label: "Dashboard", href: "/" },
-    { icon: CalendarDays, label: "Roster Management", href: "/rosters" },
-    { icon: ClipboardList, label: "Shift Assignments", href: "/shifts" },
-    { icon: Users, label: "Staff Database", href: "/staff" },
-    { icon: FileText, label: "Vacancy Positions", href: "/vacancies" },
-    { icon: Smartphone, label: "Mobile Word Editor", href: "/editor" },
-    { icon: UserCircle, label: "User Management", href: "/users" },
+    { icon: CalendarDays, label: "Rosters", href: "/rosters" },
+    { icon: ClipboardList, label: "Shifts", href: "/shifts" },
+    { icon: Users, label: "Staff", href: "/staff" },
+    { icon: FileText, label: "Vacancies", href: "/vacancies" },
+    { icon: Smartphone, label: "Editor", href: "/editor" },
+    { icon: UserCircle, label: "Users", href: "/users" },
     { icon: Settings, label: "Settings", href: "/settings" },
   ];
 
   return (
     <SidebarProvider>
-      <div className="flex h-screen w-full bg-background overflow-hidden">
-        <Sidebar className="border-r border-border/50">
-          <SidebarHeader className="p-6">
-            <div className="flex items-center gap-3">
-              <div className="bg-primary p-2 rounded-lg">
-                <ClipboardList className="h-6 w-6 text-white" />
-              </div>
-              <div>
-                <h2 className="font-bold text-lg text-primary leading-tight font-headline">MediRoster Pro</h2>
-                <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">THQ Sillanwali</p>
-              </div>
+      <div className="flex h-screen w-full bg-background overflow-hidden font-body">
+        <Sidebar className="border-r">
+          <SidebarHeader className="p-8 border-b">
+            <div className="flex flex-col gap-1">
+              <h2 className="font-black text-2xl leading-none tracking-tighter">MEDIROSTER</h2>
+              <p className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-40">Sillanwali / THQ</p>
             </div>
           </SidebarHeader>
-          <SidebarContent>
+          <SidebarContent className="px-4 py-8">
             <SidebarGroup>
-              <SidebarGroupLabel className="px-6 py-2">MAIN NAVIGATION</SidebarGroupLabel>
-              <SidebarMenu className="px-3">
+              <SidebarMenu>
                 {menuItems.map((item) => (
                   <SidebarMenuItem key={item.label}>
                     <SidebarMenuButton 
                       asChild 
                       isActive={pathname === item.href}
-                      className={`hover:bg-secondary transition-colors duration-200 py-6 px-3 rounded-xl ${pathname === item.href ? 'text-primary font-bold' : 'text-muted-foreground'}`}
+                      className={`transition-all duration-300 py-6 px-4 hover:bg-foreground hover:text-background ${pathname === item.href ? 'bg-foreground text-background font-black' : 'text-foreground'}`}
                     >
-                      <Link href={item.href}>
-                        <item.icon className={`h-5 w-5 ${pathname === item.href ? 'text-primary' : 'text-muted-foreground'}`} />
-                        <span className="ml-3 text-sm">{item.label}</span>
+                      <Link href={item.href} className="flex items-center gap-4">
+                        <item.icon className="h-4 w-4" />
+                        <span className="text-xs uppercase font-bold tracking-widest">{item.label}</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -57,35 +51,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </SidebarMenu>
             </SidebarGroup>
           </SidebarContent>
-          <div className="mt-auto p-4">
-            <div className="flex items-center gap-3 p-3 rounded-2xl bg-secondary/50">
-              <Avatar className="h-10 w-10 border-2 border-primary/20">
-                <AvatarImage src="https://picsum.photos/seed/admin/100" />
-                <AvatarFallback>AD</AvatarFallback>
-              </Avatar>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold truncate">Administrator</p>
-                <p className="text-xs text-muted-foreground truncate">admin@thq.gov.pk</p>
+          <div className="mt-auto p-8 border-t">
+            <div className="flex items-center justify-between">
+              <div className="flex flex-col">
+                <p className="text-xs font-black uppercase">Admin</p>
+                <p className="text-[10px] opacity-40 lowercase">root@thq.local</p>
               </div>
-              <button className="text-muted-foreground hover:text-destructive transition-colors">
+              <button className="hover:opacity-50 transition-opacity">
                 <LogOut className="h-4 w-4" />
               </button>
             </div>
           </div>
         </Sidebar>
         <SidebarInset className="flex flex-col bg-background">
-          <header className="h-16 border-b border-border/50 flex items-center px-8 bg-white/50 backdrop-blur-md sticky top-0 z-20">
+          <header className="h-16 border-b flex items-center px-8 sticky top-0 z-20 bg-background/80 backdrop-blur-md">
             <SidebarTrigger className="md:hidden" />
-            <div className="ml-auto flex items-center gap-4">
-              <div className="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-bold border border-emerald-200">
-                ADMIN ACCESS
+            <div className="ml-auto flex items-center gap-8">
+              <div className="text-[10px] font-black uppercase tracking-[0.2em] border px-2 py-1">
+                ACCESS: LEVEL 0
               </div>
-              <Link href="/public/roster" className="text-xs text-primary font-bold hover:underline">
-                VIEW PUBLIC ROSTER
-              </Link>
             </div>
           </header>
-          <main className="flex-1 overflow-y-auto p-8 scroll-smooth">
+          <main className="flex-1 overflow-y-auto p-8 md:p-12">
             {children}
           </main>
         </SidebarInset>

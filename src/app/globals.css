@@ -1,66 +1,68 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 200 16% 94%;
-    --foreground: 213 71% 10%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
     --card: 0 0% 100%;
-    --card-foreground: 213 71% 10%;
+    --card-foreground: 0 0% 0%;
     --popover: 0 0% 100%;
-    --popover-foreground: 213 71% 10%;
-    --primary: 213 71% 46%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 0 0% 0%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 194 73% 96%;
-    --secondary-foreground: 213 71% 30%;
-    --muted: 200 10% 90%;
-    --muted-foreground: 213 10% 40%;
-    --accent: 194 73% 64%;
-    --accent-foreground: 213 71% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 213 20% 85%;
-    --input: 213 20% 85%;
-    --ring: 213 71% 46%;
-    --radius: 0.75rem;
-    --chart-1: 213 71% 46%;
-    --chart-2: 194 73% 64%;
-    --chart-3: 173 58% 39%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 92%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 0 0% 90%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 0% 0%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 0 0% 0%;
+    --radius: 0rem;
+    --chart-1: 0 0% 0%;
+    --chart-2: 0 0% 20%;
+    --chart-3: 0 0% 40%;
+    --chart-4: 0 0% 60%;
+    --chart-5: 0 0% 80%;
   }
 
   .dark {
-    --background: 213 71% 5%;
-    --foreground: 200 16% 94%;
-    --card: 213 71% 8%;
-    --card-foreground: 200 16% 94%;
-    --popover: 213 71% 8%;
-    --popover-foreground: 200 16% 94%;
-    --primary: 213 71% 46%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 213 30% 15%;
-    --secondary-foreground: 200 16% 94%;
-    --muted: 213 30% 15%;
-    --muted-foreground: 213 10% 70%;
-    --accent: 194 73% 64%;
-    --accent-foreground: 213 71% 10%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 200 16% 94%;
-    --border: 213 30% 20%;
-    --input: 213 30% 20%;
-    --ring: 213 71% 46%;
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 0%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 0%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 0 0% 20%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 0% 100%;
+    --destructive-foreground: 0 0% 0%;
+    --border: 0 0% 100%;
+    --input: 0 0% 100%;
+    --ring: 0 0% 100%;
   }
 }
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-foreground/10;
   }
   body {
-    @apply bg-background text-foreground font-body;
+    @apply bg-background text-foreground font-body selection:bg-foreground selection:text-background;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tighter uppercase;
   }
 }
 
@@ -70,5 +72,9 @@
 }
 
 .excel-cell {
-  @apply border border-border p-2 min-h-[40px] flex items-center bg-white outline-none focus:ring-2 focus:ring-primary focus:z-10;
+  @apply border border-foreground/5 p-2 min-h-[40px] flex items-center bg-transparent outline-none focus:bg-foreground focus:text-background transition-colors;
+}
+
+.liquid-container {
+  @apply w-full max-w-none px-0;
 }
