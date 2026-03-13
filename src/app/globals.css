@@ -62,24 +62,38 @@
     @apply bg-background text-foreground font-body selection:bg-foreground selection:text-background overflow-x-hidden;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-black tracking-tighter uppercase leading-[0.9] transition-all;
+    @apply font-black tracking-tighter uppercase leading-[0.85] transition-all;
   }
 }
 
 .excel-grid {
   display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(80px, 1fr));
+  grid-template-columns: repeat(var(--cols), minmax(60px, 1fr));
 }
 
 .excel-cell {
-  @apply border border-foreground/5 p-2 min-h-[40px] flex items-center bg-transparent outline-none focus:bg-foreground focus:text-background transition-colors text-xs md:text-sm;
+  @apply border border-foreground/5 p-2 min-h-[36px] flex items-center bg-transparent outline-none focus:bg-foreground focus:text-background transition-colors text-[10px] md:text-xs;
 }
 
 .liquid-title {
   @apply text-5xl sm:text-7xl md:text-9xl font-black uppercase tracking-tighter;
 }
 
-/* Speed optimizations */
 .animate-in {
-  animation-duration: 400ms !important;
+  animation-duration: 300ms !important;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-foreground/20;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-foreground/40;
 }

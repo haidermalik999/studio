@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -7,15 +6,15 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Plus, Search, RefreshCw, Download, FileSpreadsheet, Edit, Trash2 } from "lucide-react";
+import { Plus, Search, RefreshCw, Download, FileUp, Edit, Trash2, Filter } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const INITIAL_STAFF = [
-  { id: "268937", employeeName: "Aliza Ramzan", cnic: "3320270627034", designation: "Anthropometric / Counselling Assistant", phoneNo: "0300-1234567", category: "Others" },
-  { id: "283870", employeeName: "Muhammad Nisar", cnic: "3840518418257", designation: "Tehsil TB Assistant", phoneNo: "0301-7654321", category: "Others" },
-  { id: "210161", employeeName: "Muhammad Danial Azhar", cnic: "3840521917347", designation: "Computer Operator", phoneNo: "0302-1122334", category: "Admin" },
-  { id: "13621", employeeName: "Rubina Malik", cnic: "3840564553792", designation: "Charge Nurse", phoneNo: "0303-4455667", category: "Charge Nurse" },
-  { id: "104436", employeeName: "Dr Akhter Abbas Khan", cnic: "3830139966463", designation: "Consultant Paediatrician", phoneNo: "0304-9988776", category: "Consultants" },
+  { id: "268937", employeeName: "Aliza Ramzan", designation: "Anthropometric Asst.", category: "Others", phoneNo: "0300-1234567" },
+  { id: "283870", employeeName: "Muhammad Nisar", designation: "Tehsil TB Asst.", category: "Others", phoneNo: "0301-7654321" },
+  { id: "210161", employeeName: "M. Danial Azhar", designation: "Computer Operator", category: "Admin", phoneNo: "0302-1122334" },
+  { id: "13621", employeeName: "Rubina Malik", designation: "Charge Nurse", category: "Nurses", phoneNo: "0303-4455667" },
+  { id: "104436", employeeName: "Dr Akhter Abbas", designation: "Consultant Paed.", category: "Consultants", phoneNo: "0304-9988776" },
 ];
 
 export default function StaffPage() {
@@ -24,114 +23,96 @@ export default function StaffPage() {
   const [isSyncing, setIsSyncing] = useState(false);
   const { toast } = useToast();
 
-  const filteredStaff = staffList.filter(s => 
-    s.employeeName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    s.designation.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    s.id.includes(searchTerm)
-  );
+  const handleImport = () => {
+    toast({
+      title: "Staff Import",
+      description: "Awaiting CSV/XLSX file selection...",
+    });
+  };
 
   const handleSync = () => {
     setIsSyncing(true);
     setTimeout(() => {
       setIsSyncing(false);
-      toast({
-        title: "Sync Successful",
-        description: "Staff data synchronized with Google Sheets.",
-      });
+      toast({ title: "Sync Successful", description: "Database updated from Google Sheets." });
     }, 1500);
   };
 
-  const handleDownload = () => {
-    toast({
-      title: "Exporting Data",
-      description: "Preparing Excel download...",
-    });
-  };
+  const filteredStaff = staffList.filter(s => 
+    s.employeeName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    s.designation.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
   return (
     <AppShell>
-      <div className="space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="space-y-8 animate-in fade-in duration-500">
+        <header className="border-b pb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight text-foreground font-headline">Staff Database</h1>
-            <p className="text-muted-foreground mt-1">Manage hospital personnel information and categories.</p>
+            <h1 className="text-5xl md:text-8xl font-black leading-none">Staff</h1>
+            <p className="text-muted-foreground mt-4 text-base md:text-xl lowercase italic">Personnel Records / Departmental Mapping</p>
           </div>
-          <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={handleSync} disabled={isSyncing}>
-              <RefreshCw className={`h-4 w-4 mr-2 ${isSyncing ? 'animate-spin' : ''}`} />
-              Sync with Sheets
+          <div className="flex flex-wrap gap-2 w-full md:w-auto">
+            <Button onClick={handleImport} variant="outline" size="sm" className="flex-1 md:flex-none rounded-none border-2 font-black uppercase text-[10px] h-10">
+              <FileUp className="h-3 w-3 mr-2" /> Import
             </Button>
-            <Button variant="outline" size="sm" onClick={handleDownload}>
-              <Download className="h-4 w-4 mr-2" />
-              Export
+            <Button variant="outline" size="sm" onClick={handleSync} className="flex-1 md:flex-none rounded-none border-2 font-black uppercase text-[10px] h-10">
+              <RefreshCw className={`h-3 w-3 mr-2 ${isSyncing ? 'animate-spin' : ''}`} /> Sync
             </Button>
-            <Button size="sm">
-              <Plus className="h-4 w-4 mr-2" />
-              Add Staff
+            <Button size="sm" className="flex-1 md:flex-none rounded-none font-black uppercase text-[10px] h-10 px-6">
+              <Plus className="h-4 w-4 mr-2" /> Add Record
             </Button>
           </div>
-        </div>
+        </header>
 
-        <div className="grid gap-4 md:grid-cols-4">
-          <div className="md:col-span-3">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input 
-                placeholder="Search by name, ID or designation..." 
-                className="pl-10 h-11 bg-white border-none shadow-sm"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-            </div>
+        <div className="flex flex-col md:flex-row gap-4">
+          <div className="relative flex-1">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input 
+              placeholder="SEARCH BY NAME, ID OR DESIGNATION..." 
+              className="pl-12 h-14 rounded-none border-2 font-bold bg-secondary/10"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
           </div>
-          <Button variant="outline" className="h-11 border-none shadow-sm bg-white">
-            <FileSpreadsheet className="h-4 w-4 mr-2 text-emerald-600" />
-            Bulk Upload
+          <Button variant="outline" className="h-14 rounded-none border-2 font-black uppercase text-xs px-8">
+            <Filter className="h-4 w-4 mr-2" /> Filter
           </Button>
         </div>
 
-        <div className="rounded-2xl border-none shadow-sm bg-white overflow-hidden">
+        <div className="border-2 overflow-x-auto bg-background">
           <Table>
-            <TableHeader className="bg-secondary/30">
-              <TableRow>
-                <TableHead className="font-bold">ID</TableHead>
-                <TableHead className="font-bold">Name</TableHead>
-                <TableHead className="font-bold">Designation</TableHead>
-                <TableHead className="font-bold">Category</TableHead>
-                <TableHead className="font-bold">Phone</TableHead>
-                <TableHead className="text-right font-bold">Actions</TableHead>
+            <TableHeader className="bg-foreground text-background">
+              <TableRow className="hover:bg-foreground">
+                <TableHead className="font-black uppercase text-[10px] text-background">ID</TableHead>
+                <TableHead className="font-black uppercase text-[10px] text-background">Name</TableHead>
+                <TableHead className="font-black uppercase text-[10px] text-background">Designation</TableHead>
+                <TableHead className="font-black uppercase text-[10px] text-background">Category</TableHead>
+                <TableHead className="font-black uppercase text-[10px] text-background text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filteredStaff.length > 0 ? filteredStaff.map((staff) => (
-                <TableRow key={staff.id} className="hover:bg-secondary/10 transition-colors">
-                  <TableCell className="font-medium text-primary">{staff.id}</TableCell>
-                  <TableCell className="font-semibold">{staff.employeeName}</TableCell>
-                  <TableCell className="text-muted-foreground">{staff.designation}</TableCell>
+              {filteredStaff.map((staff) => (
+                <TableRow key={staff.id} className="hover:bg-secondary/20 transition-colors">
+                  <TableCell className="font-black text-xs">{staff.id}</TableCell>
+                  <TableCell className="font-bold">{staff.employeeName}</TableCell>
+                  <TableCell className="text-xs opacity-60 uppercase">{staff.designation}</TableCell>
                   <TableCell>
-                    <Badge variant="secondary" className="font-normal rounded-lg">
+                    <Badge variant="outline" className="rounded-none border-foreground/20 text-[8px] font-black uppercase">
                       {staff.category}
                     </Badge>
                   </TableCell>
-                  <TableCell>{staff.phoneNo}</TableCell>
                   <TableCell className="text-right">
-                    <div className="flex justify-end gap-2">
-                      <Button variant="ghost" size="icon" className="h-8 w-8 text-primary">
-                        <Edit className="h-4 w-4" />
+                    <div className="flex justify-end gap-1">
+                      <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-foreground hover:text-background rounded-none">
+                        <Edit className="h-3.5 w-3.5" />
                       </Button>
-                      <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive">
-                        <Trash2 className="h-4 w-4" />
+                      <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-destructive hover:text-destructive-foreground rounded-none">
+                        <Trash2 className="h-3.5 w-3.5" />
                       </Button>
                     </div>
                   </TableCell>
                 </TableRow>
-              )) : (
-                <TableRow>
-                  <TableCell colSpan={6} className="h-24 text-center text-muted-foreground italic">
-                    No staff found matching your criteria.
-                  </TableCell>
-                </TableRow>
-              )}
+              ))}
             </TableBody>
           </Table>
         </div>
