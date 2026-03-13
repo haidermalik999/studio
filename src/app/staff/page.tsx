@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
-import { Plus, Search, RefreshCw, FileUp, Edit, Trash2, Filter, Save } from "lucide-react";
+import { Plus, Search, RefreshCw, FileUp, Edit, Trash2, Filter, Save, Lock, ArrowRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const INITIAL_STAFF = [
@@ -21,11 +21,25 @@ const INITIAL_STAFF = [
 ];
 
 export default function StaffPage() {
+  const [isLocked, setIsLocked] = useState(true);
+  const [pinInput, setPinInput] = useState("");
   const [staffList, setStaffList] = useState(INITIAL_STAFF);
   const [searchTerm, setSearchTerm] = useState("");
   const [isSyncing, setIsSyncing] = useState(false);
   const [editingStaff, setEditingStaff] = useState<any>(null);
   const { toast } = useToast();
+
+  const handleUnlock = (e: React.FormEvent) => {
+    e.preventDefault();
+    const systemPin = localStorage.getItem("staffDbPin") || "1234";
+    if (pinInput === systemPin) {
+      setIsLocked(false);
+      toast({ title: "DATABASE_UNLOCKED", description: "Personnel records accessible." });
+    } else {
+      toast({ variant: "destructive", title: "ACCESS_DENIED", description: "Invalid security PIN." });
+      setPinInput("");
+    }
+  };
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,10 +54,10 @@ export default function StaffPage() {
 
     if (editingStaff) {
       setStaffList(staffList.map(s => s.id === editingStaff.id ? updatedStaff : s));
-      toast({ title: "RECORD UPDATED", description: `${updatedStaff.employeeName} saved successfully.` });
+      toast({ title: "RECORD UPDATED" });
     } else {
       setStaffList([...staffList, updatedStaff]);
-      toast({ title: "RECORD CREATED", description: `${updatedStaff.employeeName} added to directory.` });
+      toast({ title: "RECORD CREATED" });
     }
     setEditingStaff(null);
   };
@@ -57,6 +71,40 @@ export default function StaffPage() {
     s.employeeName.toLowerCase().includes(searchTerm.toLowerCase()) ||
     s.designation.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  if (isLocked) {
+    return (
+      <AppShell>
+        <div className="min-h-[60vh] flex items-center justify-center">
+          <div className="w-full max-w-sm space-y-8 p-12 border-4 bg-card shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
+            <header className="text-center space-y-4">
+              <div className="inline-flex items-center justify-center p-4 border-2">
+                <Lock className="h-8 w-8" />
+              </div>
+              <h2 className="text-3xl font-black uppercase tracking-tighter">Database Locked</h2>
+              <p className="text-[10px] font-black uppercase opacity-40">Personnel records require PIN validation</p>
+            </header>
+            <form onSubmit={handleUnlock} className="space-y-4">
+              <div className="space-y-1">
+                <Label className="text-[10px] font-black uppercase tracking-widest">Access PIN</Label>
+                <Input 
+                  required
+                  type="password"
+                  value={pinInput}
+                  onChange={(e) => setPinInput(e.target.value)}
+                  placeholder="••••"
+                  className="rounded-none border-2 font-bold h-12 text-center text-2xl tracking-[0.5em]"
+                />
+              </div>
+              <Button type="submit" className="w-full h-12 rounded-none font-black uppercase text-xs">
+                Unlock <ArrowRight className="h-4 w-4 ml-2" />
+              </Button>
+            </form>
+          </div>
+        </div>
+      </AppShell>
+    );
+  }
 
   return (
     <AppShell>
@@ -124,8 +172,8 @@ export default function StaffPage() {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          <Button variant="outline" className="h-14 rounded-none border-2 font-black uppercase text-xs px-8">
-            <Filter className="h-4 w-4 mr-2" /> Filter
+          <Button variant="outline" onClick={() => setIsLocked(true)} className="h-14 rounded-none border-2 font-black uppercase text-xs px-8">
+            <Lock className="h-4 w-4 mr-2" /> Re-Lock
           </Button>
         </div>
 
