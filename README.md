@@ -2,37 +2,39 @@
 
 A comprehensive, AI-powered roster and staff management terminal built for professional hospital administration.
 
-## Deployment on Vercel
+## 🚀 Deployment on Vercel (Step-by-Step)
 
-Follow these steps to host your application on Vercel:
+Follow these steps to host your terminal for free on Vercel:
 
-1. **Push to GitHub**: Ensure your latest code is pushed to a GitHub, GitLab, or Bitbucket repository.
-2. **Import Project**: 
-   - Log in to your [Vercel Dashboard](https://vercel.com/dashboard).
-   - Click **"New Project"** and import your repository.
-3. **Configure Environment Variables**:
-   - During the import process, expand the **"Environment Variables"** section.
+1. **Prepare Your Code**: Ensure all your latest changes are pushed to a repository on GitHub.
+2. **Import to Vercel**: 
+   - Log in to [Vercel](https://vercel.com).
+   - Click **"Add New"** then **"Project"**.
+   - Import your GitHub repository.
+3. **Set Environment Variables**:
+   - Scroll down to the **"Environment Variables"** section.
    - Add the following key:
-     - `GEMINI_API_KEY`: `AIzaSyDpRLaUXWxzujlbVkcAHDAf3VbQHBVC3FY` (or your preferred key).
+     - **Name**: `GEMINI_API_KEY`
+     - **Value**: `AIzaSyDpRLaUXWxzujlbVkcAHDAf3VbQHBVC3FY`
+   - Click **"Add"**.
 4. **Deploy**:
-   - Click **"Deploy"**. Vercel will automatically detect the Next.js framework and handle the build process.
-5. **Access Terminal**:
-   - Once the build is complete, Vercel will provide a production URL (e.g., `medi-roster-pro.vercel.app`).
+   - Click **"Deploy"**. Vercel will build the app and give you a live URL.
 
-## Features
+## 🛠 Features
 - **AI Roster Drafting**: Automated shift distribution using Gemini 2.5 Flash.
-- **AI Conflict Detection**: Intelligent scanning for scheduling overlaps and compliance issues.
-- **Staff Database**: Secure personnel records with PIN protection.
-- **Vacancy Tracking**: Formal, document-style vacancy position reporting.
-- **Liquid Aesthetic**: High-speed, high-contrast black & white terminal interface.
+- **AI Conflict Detection**: Intelligent scanning for scheduling overlaps and compliance.
+- **Staff Database**: Secure personnel records with PIN protection (Default PIN: `1234`).
+- **Vacancy Tracking**: Formal, government-style document reporting.
+- **Employment Modes**: Filter staff by Regular, Contract, Adhoc, etc.
+- **Liquid Aesthetic**: High-speed, high-contrast terminal interface.
 
-## Local Development
+## 🔑 Default Credentials
+- **Operator ID**: `admin`
+- **Security Token**: `thq123`
+- **Staff PIN**: `1234` (Changeable in Settings)
+
+## 💻 Local Development
 ```bash
 npm install
 npm run dev
 ```
-
-## System Credentials (Default)
-- **Operator ID**: `admin`
-- **Security Token**: `thq123`
-- **Staff DB PIN**: `1234` (Changeable in Settings)
