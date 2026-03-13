@@ -4,6 +4,7 @@
 import { AppShell } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Plus, Calendar, Filter, Wand2, ArrowRight } from "lucide-react";
 import Link from "next/link";
 

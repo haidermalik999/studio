@@ -7,11 +7,21 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { RosterEditor } from "@/components/roster/roster-editor";
 import { Sparkles, Save, ChevronLeft, Loader2 } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 import { generateRosterDraft } from "@/ai/flows/ai-powered-roster-drafting-flow";
+
+const STAFF_LIST = [
+  { id: "D1", name: "Dr. Ahmed Khan", designation: "Doctor" },
+  { id: "D2", name: "Dr. Fatima Zahra", designation: "Doctor" },
+  { id: "N1", name: "Charge Nurse Maryam", designation: "Charge Nurse" },
+  { id: "N2", name: "Charge Nurse Zainab", designation: "Charge Nurse" },
+  { id: "S1", name: "Support Ali", designation: "Others" },
+];
 
 export default function CreateRosterPage() {
   const router = useRouter();
@@ -36,12 +46,12 @@ export default function CreateRosterPage() {
   const handleAiDraft = async () => {
     setIsGenerating(true);
     try {
-      // Mocked staff for AI flow
-      const staffAvailability = [
-        { id: "D1", name: "Dr. Ahmed", designation: "Doctor", availableDays: Array.from({length: 31}, (_, i) => i + 1) },
-        { id: "D2", name: "Dr. Fatima", designation: "Doctor", availableDays: Array.from({length: 31}, (_, i) => i + 1) },
-        { id: "N1", name: "Nurse Ayesha", designation: "Charge Nurse", availableDays: Array.from({length: 31}, (_, i) => i + 1) },
-      ];
+      const staffAvailability = STAFF_LIST.map(s => ({
+        id: s.id,
+        name: s.name,
+        designation: s.designation,
+        availableDays: Array.from({length: 31}, (_, i) => i + 1)
+      }));
 
       const result = await generateRosterDraft({
         department: formData.department,
@@ -55,7 +65,19 @@ export default function CreateRosterPage() {
         }
       });
 
-      setRosterData(result.monthlyRoster);
+      // Transform AI response (day-centric) to Editor format (staff-centric)
+      const transformed = STAFF_LIST.map(staff => {
+        return {
+          staffId: staff.id,
+          staffName: staff.name,
+          shifts: result.monthlyRoster.map(day => {
+            const assignment = day.assignments.find((a: any) => a.staffId === staff.id);
+            return assignment ? assignment.shift : 'OFF';
+          })
+        };
+      });
+
+      setRosterData(transformed);
       setStep(2);
       toast({
         title: "Draft Generated",
@@ -174,14 +196,10 @@ export default function CreateRosterPage() {
             </div>
 
             <RosterEditor 
+              key={rosterData ? 'ai-loaded' : 'manual'}
               days={31} 
-              staffList={[
-                { id: "D1", name: "Dr. Ahmed Khan" },
-                { id: "D2", name: "Dr. Fatima Zahra" },
-                { id: "N1", name: "Charge Nurse Maryam" },
-                { id: "N2", name: "Charge Nurse Zainab" },
-                { id: "S1", name: "Support Ali" },
-              ]}
+              staffList={STAFF_LIST}
+              initialData={rosterData}
             />
           </div>
         )}
