@@ -3,12 +3,12 @@
 
 import { useState, useEffect } from "react";
 import { AppShell } from "@/components/layout/app-shell";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableFooter } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { RefreshCw, Plus, Edit, Trash2, Save } from "lucide-react";
+import { RefreshCw, Plus, Edit, Trash2, Save, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const INITIAL_VACANCIES = [
@@ -26,10 +26,10 @@ const INITIAL_VACANCIES = [
 export default function VacancyPage() {
   const [vacancies, setVacancies] = useState(INITIAL_VACANCIES);
   const [isSyncing, setIsSyncing] = useState(false);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingVacancy, setEditingVacancy] = useState<any>(null);
   const { toast } = useToast();
 
-  // Hydration safety for dynamic dates
   const [currentYear, setCurrentYear] = useState<number | null>(null);
   const [currentDate, setCurrentDate] = useState<string | null>(null);
 
@@ -41,8 +41,8 @@ export default function VacancyPage() {
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     const formData = new FormData(e.target as HTMLFormElement);
-    const s = parseInt(formData.get('sanctioned') as string);
-    const f = parseInt(formData.get('filled') as string);
+    const s = parseInt(formData.get('sanctioned') as string) || 0;
+    const f = parseInt(formData.get('filled') as string) || 0;
     
     const updated = {
       id: editingVacancy?.id || Math.random().toString(36).substr(2, 6),
@@ -60,6 +60,7 @@ export default function VacancyPage() {
       setVacancies([...vacancies, updated]);
       toast({ title: "POST ADDED" });
     }
+    setIsDialogOpen(false);
     setEditingVacancy(null);
   };
 
@@ -67,6 +68,12 @@ export default function VacancyPage() {
     setVacancies(vacancies.filter(v => v.id !== id));
     toast({ title: "POST REMOVED", variant: "destructive" });
   };
+
+  const totals = vacancies.reduce((acc, curr) => ({
+    sanctioned: acc.sanctioned + curr.sanctioned,
+    filled: acc.filled + curr.filled,
+    vacant: acc.vacant + curr.vacant
+  }), { sanctioned: 0, filled: 0, vacant: 0 });
 
   return (
     <AppShell>
@@ -80,9 +87,9 @@ export default function VacancyPage() {
               <RefreshCw className={`h-3 w-3 mr-2 ${isSyncing ? 'animate-spin' : ''}`} />
               Auto-Sync
             </Button>
-            <Dialog open={!!editingVacancy || editingVacancy === null} onOpenChange={(open) => !open && setEditingVacancy(null)}>
+            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
-                <Button size="sm" onClick={() => setEditingVacancy(null)} className="rounded-none border-2 border-black font-black uppercase text-[10px] h-9 px-6">
+                <Button size="sm" onClick={() => { setEditingVacancy(null); setIsDialogOpen(true); }} className="rounded-none border-2 border-black font-black uppercase text-[10px] h-9 px-6">
                   <Plus className="h-3 w-3 mr-2" /> Add Position
                 </Button>
               </DialogTrigger>
@@ -111,9 +118,14 @@ export default function VacancyPage() {
                       <Input name="filled" type="number" defaultValue={editingVacancy?.filled} required className="rounded-none border-2 border-black font-bold" />
                     </div>
                   </div>
-                  <Button type="submit" className="w-full h-12 rounded-none bg-black text-white font-black uppercase text-xs hover:bg-black/90">
-                    <Save className="h-4 w-4 mr-2" /> Save Changes
-                  </Button>
+                  <div className="flex gap-2">
+                    <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)} className="flex-1 h-12 rounded-none border-2 border-black font-black uppercase text-xs">
+                      <X className="h-4 w-4 mr-2" /> Cancel
+                    </Button>
+                    <Button type="submit" className="flex-1 h-12 rounded-none bg-black text-white font-black uppercase text-xs hover:bg-black/90">
+                      <Save className="h-4 w-4 mr-2" /> Save Changes
+                    </Button>
+                  </div>
                 </form>
               </DialogContent>
             </Dialog>
@@ -148,7 +160,7 @@ export default function VacancyPage() {
                   </TableCell>
                   <TableCell className="text-right no-print">
                     <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <Button onClick={() => setEditingVacancy(v)} variant="ghost" size="icon" className="h-8 w-8 hover:bg-black hover:text-white rounded-none border border-transparent hover:border-black">
+                      <Button onClick={() => { setEditingVacancy(v); setIsDialogOpen(true); }} variant="ghost" size="icon" className="h-8 w-8 hover:bg-black hover:text-white rounded-none border border-transparent hover:border-black">
                         <Edit className="h-3.5 w-3.5" />
                       </Button>
                       <Button onClick={() => deleteVacancy(v.id)} variant="ghost" size="icon" className="h-8 w-8 hover:bg-destructive hover:text-white rounded-none">
@@ -159,6 +171,15 @@ export default function VacancyPage() {
                 </TableRow>
               ))}
             </TableBody>
+            <TableFooter className="bg-black text-white font-black uppercase text-xs">
+              <TableRow>
+                <TableCell colSpan={3} className="text-right pr-6 py-6">Total Positions</TableCell>
+                <TableCell className="text-center border-l border-white/20">{totals.sanctioned}</TableCell>
+                <TableCell className="text-center border-l border-white/20">{totals.filled}</TableCell>
+                <TableCell className="text-center border-l border-white/20">{totals.vacant}</TableCell>
+                <TableCell className="no-print"></TableCell>
+              </TableRow>
+            </TableFooter>
           </Table>
         </div>
 

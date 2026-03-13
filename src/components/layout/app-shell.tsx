@@ -2,7 +2,7 @@
 "use client";
 
 import { SidebarProvider, Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarGroup, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
-import { LayoutDashboard, Users, CalendarDays, ClipboardList, Settings, UserCircle, LogOut, FileText, Smartphone, Menu, Landmark } from "lucide-react";
+import { LayoutDashboard, Users, CalendarDays, ClipboardList, Settings, UserCircle, LogOut, FileText, Smartphone, Menu, Landmark, Briefcase } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
@@ -18,6 +18,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     { icon: CalendarDays, label: "Rosters", href: "/rosters" },
     { icon: ClipboardList, label: "Shifts", href: "/shifts" },
     { icon: Users, label: "Staff", href: "/staff" },
+    { icon: Briefcase, label: "Employment", href: "/employment" },
     { icon: FileText, label: "Vacancies", href: "/vacancies" },
     { icon: Smartphone, label: "Editor", href: "/editor" },
     { icon: UserCircle, label: "Users", href: "/users" },
