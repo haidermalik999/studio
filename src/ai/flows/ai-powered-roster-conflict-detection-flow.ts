@@ -121,7 +121,7 @@ Please identify any of the following issues. For each detected conflict, provide
     *   A single staff member is assigned to more than one distinct shift (e.g., both Morning and Evening) on the same calendar day.
 
 If no conflicts are found, the 'conflicts' array in your JSON output should be empty.
-Ensure your output is valid JSON and strictly adheres to the RosterConflictDetectionOutputSchema provided by the `output.schema` definition.
+Ensure your output is valid JSON and strictly adheres to the RosterConflictDetectionOutputSchema provided by the 'output.schema' definition.
 `,
 });
 
