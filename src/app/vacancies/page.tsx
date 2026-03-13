@@ -5,7 +5,6 @@ import { useState } from "react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -13,11 +12,15 @@ import { RefreshCw, Plus, Edit, Trash2, Save } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const INITIAL_VACANCIES = [
-  { id: "1", designation: "Medical Officer", bps: "17", sanctioned: 20, filled: 12, vacant: 8 },
-  { id: "2", designation: "Charge Nurse", bps: "16", sanctioned: 45, filled: 38, vacant: 7 },
-  { id: "3", designation: "Consultant Paediatrician", bps: "18", sanctioned: 2, filled: 1, vacant: 1 },
-  { id: "4", designation: "Pharmacist", bps: "17", sanctioned: 4, filled: 4, vacant: 0 },
-  { id: "5", designation: "Computer Operator", bps: "12", sanctioned: 6, filled: 3, vacant: 3 },
+  { id: "1", designation: "Medical Superintendent", bps: "19", sanctioned: 1, filled: 0, vacant: 1 },
+  { id: "2", designation: "Principal Dental Surgeon", bps: "19", sanctioned: 1, filled: 0, vacant: 1 },
+  { id: "3", designation: "APMO", bps: "19", sanctioned: 5, filled: 3, vacant: 2 },
+  { id: "4", designation: "APWMO", bps: "19", sanctioned: 3, filled: 1, vacant: 2 },
+  { id: "5", designation: "Senior Consultant", bps: "19", sanctioned: 1, filled: 0, vacant: 1 },
+  { id: "6", designation: "Consultant Anesthetist", bps: "18", sanctioned: 2, filled: 0, vacant: 2 },
+  { id: "7", designation: "Consultant Paediatrician", bps: "18", sanctioned: 3, filled: 1, vacant: 2 },
+  { id: "8", designation: "Consultant Physician", bps: "18", sanctioned: 1, filled: 0, vacant: 1 },
+  { id: "32", designation: "Charge Nurse", bps: "16", sanctioned: 22, filled: 22, vacant: 0 },
 ];
 
 export default function VacancyPage() {
@@ -58,26 +61,23 @@ export default function VacancyPage() {
 
   return (
     <AppShell>
-      <div className="space-y-6">
-        <header className="border-b pb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <h1 className="text-5xl md:text-8xl font-black leading-none">Vacancies</h1>
-            <p className="text-muted-foreground mt-4 text-base md:text-xl lowercase italic">Sanctioned Posts / Actual Strength</p>
-          </div>
-          <div className="flex gap-2">
-            <Button variant="outline" onClick={() => { setIsSyncing(true); setTimeout(() => setIsSyncing(false), 1000); }} disabled={isSyncing} className="rounded-none border-2 font-black uppercase text-[10px] h-10">
-              <RefreshCw className={`h-4 w-4 mr-2 ${isSyncing ? 'animate-spin' : ''}`} />
+      <div className="space-y-6 md:space-y-12 animate-in fade-in duration-500 max-w-[1200px] mx-auto">
+        <header className="flex flex-col items-center text-center gap-4 mb-8">
+          <h1 className="text-xl md:text-3xl font-black uppercase tracking-tight leading-tight border-b-4 border-black pb-2 px-4">
+            VACANCY POSITION THQ HOSPITAL SILLANWALI DISTRICT SARGODHA
+          </h1>
+          <div className="flex gap-2 no-print">
+            <Button variant="outline" size="sm" onClick={() => { setIsSyncing(true); setTimeout(() => setIsSyncing(false), 1000); }} disabled={isSyncing} className="rounded-none border-2 border-black font-black uppercase text-[10px] h-9">
+              <RefreshCw className={`h-3 w-3 mr-2 ${isSyncing ? 'animate-spin' : ''}`} />
               Auto-Sync
             </Button>
-            
             <Dialog open={!!editingVacancy || editingVacancy === null} onOpenChange={(open) => !open && setEditingVacancy(null)}>
               <DialogTrigger asChild>
-                <Button onClick={() => setEditingVacancy(null)} className="rounded-none font-black uppercase text-[10px] h-10 px-6">
-                  <Plus className="h-4 w-4 mr-2" />
-                  Add Position
+                <Button size="sm" onClick={() => setEditingVacancy(null)} className="rounded-none border-2 border-black font-black uppercase text-[10px] h-9 px-6">
+                  <Plus className="h-3 w-3 mr-2" /> Add Position
                 </Button>
               </DialogTrigger>
-              <DialogContent className="rounded-none border-4">
+              <DialogContent className="rounded-none border-4 border-black">
                 <DialogHeader>
                   <DialogTitle className="text-2xl font-black uppercase">
                     {editingVacancy ? "Edit Post" : "Add Post"}
@@ -86,23 +86,23 @@ export default function VacancyPage() {
                 <form onSubmit={handleSave} className="space-y-4 pt-4">
                   <div className="space-y-1">
                     <Label className="text-[10px] font-black uppercase">Designation</Label>
-                    <Input name="designation" defaultValue={editingVacancy?.designation} required className="rounded-none border-2 font-bold" />
+                    <Input name="designation" defaultValue={editingVacancy?.designation} required className="rounded-none border-2 border-black font-bold" />
                   </div>
                   <div className="grid grid-cols-3 gap-4">
                     <div className="space-y-1">
                       <Label className="text-[10px] font-black uppercase">BPS</Label>
-                      <Input name="bps" defaultValue={editingVacancy?.bps} required className="rounded-none border-2 font-bold" />
+                      <Input name="bps" defaultValue={editingVacancy?.bps} required className="rounded-none border-2 border-black font-bold" />
                     </div>
                     <div className="space-y-1">
                       <Label className="text-[10px] font-black uppercase">Sanctioned</Label>
-                      <Input name="sanctioned" type="number" defaultValue={editingVacancy?.sanctioned} required className="rounded-none border-2 font-bold" />
+                      <Input name="sanctioned" type="number" defaultValue={editingVacancy?.sanctioned} required className="rounded-none border-2 border-black font-bold" />
                     </div>
                     <div className="space-y-1">
                       <Label className="text-[10px] font-black uppercase">Filled</Label>
-                      <Input name="filled" type="number" defaultValue={editingVacancy?.filled} required className="rounded-none border-2 font-bold" />
+                      <Input name="filled" type="number" defaultValue={editingVacancy?.filled} required className="rounded-none border-2 border-black font-bold" />
                     </div>
                   </div>
-                  <Button type="submit" className="w-full h-12 rounded-none font-black uppercase text-xs">
+                  <Button type="submit" className="w-full h-12 rounded-none bg-black text-white font-black uppercase text-xs hover:bg-black/90">
                     <Save className="h-4 w-4 mr-2" /> Save Changes
                   </Button>
                 </form>
@@ -111,49 +111,38 @@ export default function VacancyPage() {
           </div>
         </header>
 
-        <div className="grid gap-0 border-2 grid-cols-3 bg-foreground">
-          {[
-            { label: "Total Sanctioned", val: vacancies.reduce((acc, v) => acc + v.sanctioned, 0), color: "bg-background" },
-            { label: "Total Filled", val: vacancies.reduce((acc, v) => acc + v.filled, 0), color: "bg-secondary/20" },
-            { label: "Total Vacant", val: vacancies.reduce((acc, v) => acc + v.vacant, 0), color: "bg-background" }
-          ].map((stat, i) => (
-            <div key={i} className={`p-6 border-r last:border-0 ${stat.color}`}>
-              <p className="text-[8px] font-black uppercase opacity-40 mb-2">{stat.label}</p>
-              <p className="text-2xl md:text-5xl font-black">{stat.val}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="border-2 bg-background">
-          <Table>
-            <TableHeader className="bg-foreground text-background">
-              <TableRow className="hover:bg-foreground">
-                <TableHead className="font-black uppercase text-[10px] text-background">Designation</TableHead>
-                <TableHead className="font-black uppercase text-[10px] text-background text-center">BPS</TableHead>
-                <TableHead className="font-black uppercase text-[10px] text-background text-center">Sanc.</TableHead>
-                <TableHead className="font-black uppercase text-[10px] text-background text-center">Fill.</TableHead>
-                <TableHead className="font-black uppercase text-[10px] text-background text-center">Vacant</TableHead>
-                <TableHead className="font-black uppercase text-[10px] text-background text-right">Actions</TableHead>
+        <div className="border-4 border-black bg-white overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+          <Table className="border-collapse">
+            <TableHeader className="bg-secondary/80 text-black border-b-4 border-black">
+              <TableRow className="hover:bg-transparent">
+                <TableHead className="font-black uppercase text-[10px] text-black border-r-2 border-black text-center w-16">Sr. No</TableHead>
+                <TableHead className="font-black uppercase text-[10px] text-black border-r-2 border-black px-6">Name of Post/Designation</TableHead>
+                <TableHead className="font-black uppercase text-[10px] text-black border-r-2 border-black text-center w-24">BPS</TableHead>
+                <TableHead className="font-black uppercase text-[10px] text-black border-r-2 border-black text-center w-32">Sanctioned</TableHead>
+                <TableHead className="font-black uppercase text-[10px] text-black border-r-2 border-black text-center w-32">Filled</TableHead>
+                <TableHead className="font-black uppercase text-[10px] text-black border-r-2 border-black text-center w-32">Vacant</TableHead>
+                <TableHead className="font-black uppercase text-[10px] text-black text-right no-print">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {vacancies.map((v) => (
-                <TableRow key={v.id} className="hover:bg-secondary/20 group">
-                  <TableCell className="font-bold">{v.designation}</TableCell>
-                  <TableCell className="text-center font-black">{v.bps}</TableCell>
-                  <TableCell className="text-center font-medium">{v.sanctioned}</TableCell>
-                  <TableCell className="text-center font-bold text-foreground/60">{v.filled}</TableCell>
-                  <TableCell className="text-center">
-                    <Badge variant={v.vacant > 0 ? "destructive" : "outline"} className="rounded-none font-black px-2">
+              {vacancies.map((v, index) => (
+                <TableRow key={v.id} className="hover:bg-secondary/10 group border-b-2 border-black last:border-0">
+                  <TableCell className="text-center font-bold border-r-2 border-black text-xs">{index + 1}</TableCell>
+                  <TableCell className="font-bold border-r-2 border-black px-6 py-4">{v.designation}</TableCell>
+                  <TableCell className="text-center font-black border-r-2 border-black">{v.bps}</TableCell>
+                  <TableCell className="text-center font-medium border-r-2 border-black">{v.sanctioned}</TableCell>
+                  <TableCell className="text-center font-bold border-r-2 border-black">{v.filled}</TableCell>
+                  <TableCell className="text-center border-r-2 border-black">
+                    <span className={`font-black ${v.vacant > 0 ? 'text-black' : 'text-black/30'}`}>
                       {v.vacant}
-                    </Badge>
+                    </span>
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-right no-print">
                     <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <Button onClick={() => setEditingVacancy(v)} variant="ghost" size="icon" className="h-8 w-8 hover:bg-foreground hover:text-background rounded-none">
+                      <Button onClick={() => setEditingVacancy(v)} variant="ghost" size="icon" className="h-8 w-8 hover:bg-black hover:text-white rounded-none border border-transparent hover:border-black">
                         <Edit className="h-3.5 w-3.5" />
                       </Button>
-                      <Button onClick={() => deleteVacancy(v.id)} variant="ghost" size="icon" className="h-8 w-8 hover:bg-destructive hover:text-destructive-foreground rounded-none">
+                      <Button onClick={() => deleteVacancy(v.id)} variant="ghost" size="icon" className="h-8 w-8 hover:bg-destructive hover:text-white rounded-none">
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
                     </div>
@@ -162,6 +151,17 @@ export default function VacancyPage() {
               ))}
             </TableBody>
           </Table>
+        </div>
+
+        <div className="flex justify-between items-start pt-8 border-t-2 border-black/10 text-[10px] font-black uppercase tracking-widest opacity-40">
+          <div className="space-y-1">
+            <p>Report ID: VCN-{{new Date().getFullYear()}}-01</p>
+            <p>Generated: {{new Date().toLocaleDateString()}}</p>
+          </div>
+          <div className="text-right">
+            <p>THQ HOSPITAL SILLANWALI</p>
+            <p>DISTRICT SARGODHA, PK</p>
+          </div>
         </div>
       </div>
     </AppShell>

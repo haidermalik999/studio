@@ -1,12 +1,16 @@
+
 "use client";
 
 import { SidebarProvider, Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarGroup, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
 import { LayoutDashboard, Users, CalendarDays, ClipboardList, Settings, UserCircle, LogOut, FileText, Smartphone, Menu } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useToast } from "@/hooks/use-toast";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const { toast } = useToast();
 
   const menuItems = [
     { icon: LayoutDashboard, label: "Dashboard", href: "/" },
@@ -18,6 +22,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     { icon: UserCircle, label: "Users", href: "/users" },
     { icon: Settings, label: "Settings", href: "/settings" },
   ];
+
+  const handleLogout = () => {
+    toast({
+      title: "SESSION TERMINATED",
+      description: "Operator signed out successfully.",
+    });
+    router.push("/login");
+  };
 
   return (
     <SidebarProvider>
@@ -55,7 +67,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <p className="text-[10px] md:text-xs font-black uppercase">Administrator</p>
                 <p className="text-[8px] md:text-[10px] opacity-40 lowercase tracking-widest font-bold">session: super_admin</p>
               </div>
-              <button className="hover:opacity-50 transition-transform active:scale-90 p-1">
+              <button 
+                onClick={handleLogout}
+                className="hover:opacity-50 transition-transform active:scale-90 p-1"
+                title="Logout"
+              >
                 <LogOut className="h-4 w-4 md:h-5 md:w-5" />
               </button>
             </div>
