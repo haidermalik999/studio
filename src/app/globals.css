@@ -29,6 +29,15 @@
     --chart-3: 0 0% 40%;
     --chart-4: 0 0% 60%;
     --chart-5: 0 0% 80%;
+    
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 0%;
+    --sidebar-primary: 0 0% 0%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 96%;
+    --sidebar-accent-foreground: 0 0% 0%;
+    --sidebar-border: 0 0% 0%;
+    --sidebar-ring: 0 0% 0%;
   }
 
   .dark {
@@ -68,22 +77,28 @@
   }
 }
 
+/* Liquid Grid & Performance Optimizations */
 .excel-grid {
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(60px, 1fr));
+  will-change: transform;
 }
 
 .excel-cell {
-  @apply border border-foreground/5 p-2 min-h-[36px] flex items-center bg-transparent outline-none focus:bg-foreground focus:text-background transition-colors text-[10px] md:text-xs;
+  @apply border border-foreground/10 p-2 min-h-[40px] flex items-center bg-transparent outline-none transition-colors text-[10px] md:text-xs;
+}
+
+.excel-cell:focus-within {
+  @apply bg-foreground text-background;
 }
 
 .liquid-title {
   @apply text-5xl sm:text-7xl md:text-9xl font-black uppercase tracking-tighter;
 }
 
-/* Snappy Animations */
+/* Snappy Animations for Perceived Speed */
 .animate-in {
-  animation-duration: 200ms !important;
+  animation-duration: 150ms !important;
 }
 
 /* Scrollbar styling */
@@ -99,4 +114,11 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-foreground/40;
+}
+
+/* Mobile Responsive Utility */
+@media (max-width: 768px) {
+  .excel-grid {
+    grid-template-columns: repeat(var(--cols), minmax(50px, 1fr));
+  }
 }

@@ -1,13 +1,13 @@
-
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { ShiftType } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 interface CellData {
   staffId: string;
   staffName: string;
-  shifts: ShiftType[]; // Index is day of month - 1
+  shifts: ShiftType[]; 
 }
 
 interface RosterEditorProps {
@@ -34,46 +34,56 @@ export function RosterEditor({ days, staffList, initialData }: RosterEditorProps
     setData(newData);
   };
 
-  const getShiftColor = (shift: ShiftType) => {
+  const getShiftStyles = (shift: ShiftType) => {
     switch (shift) {
-      case 'Morning': return 'bg-blue-100 text-blue-700 font-bold';
-      case 'Evening': return 'bg-orange-100 text-orange-700 font-bold';
-      case 'Night': return 'bg-indigo-100 text-indigo-700 font-bold';
-      default: return 'bg-white text-muted-foreground';
+      case 'Morning': return 'bg-foreground text-background font-black';
+      case 'Evening': return 'bg-foreground/20 text-foreground font-black';
+      case 'Night': return 'bg-foreground/50 text-background font-black';
+      default: return 'bg-transparent text-foreground/20';
     }
   };
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-border shadow-inner bg-white">
-      <div 
-        className="excel-grid min-w-max" 
-        style={{ '--cols': days + 1 } as any}
-      >
-        {/* Header Row */}
-        <div className="excel-cell bg-secondary font-bold sticky left-0 z-20">Staff Name</div>
-        {Array.from({ length: days }).map((_, i) => (
-          <div key={i} className="excel-cell bg-secondary font-bold text-center justify-center">
-            {i + 1}
-          </div>
-        ))}
-
-        {/* Staff Rows */}
-        {data.map((staff, staffIdx) => (
-          <>
-            <div key={staff.staffId} className="excel-cell font-semibold sticky left-0 z-20 bg-white shadow-[2px_0_5px_rgba(0,0,0,0.05)]">
-              {staff.staffName}
+    <div className="relative border-2 bg-background overflow-hidden">
+      <div className="overflow-x-auto">
+        <div 
+          className="excel-grid" 
+          style={{ '--cols': days + 1 } as any}
+        >
+          {/* Header Row */}
+          <div className="excel-cell bg-foreground text-background font-black sticky left-0 z-30 uppercase tracking-widest text-[10px]">Staff Name</div>
+          {Array.from({ length: days }).map((_, i) => (
+            <div key={i} className="excel-cell bg-secondary font-black text-center justify-center border-b-2">
+              {i + 1}
             </div>
-            {staff.shifts.map((shift, dayIdx) => (
-              <div 
-                key={`${staffIdx}-${dayIdx}`} 
-                className={`excel-cell text-xs justify-center cursor-pointer select-none transition-colors ${getShiftColor(shift)}`}
-                onClick={() => updateCell(staffIdx, dayIdx)}
-              >
-                {shift}
+          ))}
+
+          {/* Staff Rows */}
+          {data.map((staff, staffIdx) => (
+            <div key={staff.staffId} className="contents">
+              <div className="excel-cell font-black sticky left-0 z-20 bg-background border-r-2 shadow-xl truncate max-w-[120px] md:max-w-none">
+                {staff.staffName}
               </div>
-            ))}
-          </>
-        ))}
+              {staff.shifts.map((shift, dayIdx) => (
+                <div 
+                  key={`${staffIdx}-${dayIdx}`} 
+                  className={cn(
+                    "excel-cell text-[9px] uppercase justify-center cursor-pointer select-none transition-all duration-75",
+                    getShiftStyles(shift)
+                  )}
+                  onClick={() => updateCell(staffIdx, dayIdx)}
+                >
+                  {shift !== 'OFF' ? shift.substring(0, 1) : '-'}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="p-4 border-t-2 bg-secondary/5 flex flex-wrap gap-4 text-[10px] font-black uppercase tracking-widest">
+        <div className="flex items-center gap-2"><div className="w-3 h-3 bg-foreground"></div> Morning</div>
+        <div className="flex items-center gap-2"><div className="w-3 h-3 bg-foreground/50"></div> Night</div>
+        <div className="flex items-center gap-2"><div className="w-3 h-3 bg-foreground/20"></div> Evening</div>
       </div>
     </div>
   );
